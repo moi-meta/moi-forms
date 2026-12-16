@@ -2,20 +2,37 @@
 
 Validate fields, track edits and route submission errors in immutable forms.
 
-Requires moi 0.34.0 or later in 0.x. Supports Windows x64, Android ARM64 and Android x86_64. Uses public moi libraries with no native plugins, permissions or external dependencies.
+This Scheme package uses public moi libraries. It adds no native plugin or permissions.
+
+**[0.1.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.1.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.34.0 or later in the 0.x series
+
+**Targets** Windows x64, Android ARM64, Android x86-64 and Linux x64
+
+## Use in a project
+
+Run from the directory containing `moi.json`.
 
 ```sh
 moi add moi-forms@0.1.0
 ```
 
 ```scheme
-(import (prefix (moi-forms) form/))
-(form/validate title (form/required "Enter a title") (form/max-length 180 "Title too long"))
+(import moi-forms:forms)
+
+(defn title-error [title]
+  (forms/validate title
+    (forms/required "Enter a title")
+    (forms/max-length 180 "Title too long")))
+
+(assert (equal? (title-error "  ") "Enter a title"))
+(assert (not (title-error "Buy milk")))
 ```
 
 Rules are functions returning an error value or `#f`. `validate` stops at the first issue. `required` rejects whitespace, `max-length` counts Scheme characters, `optional` skips blanks, and `satisfies` accepts a predicate and a message. Use `trim` explicitly when surrounding whitespace is insignificant.
 
 Pass `errors` a list of `(list field-key value rule ...)` to get an ordered association list of issues. `(submit fields valid invalid)` calls the zero-argument success procedure or passes that list to the failure procedure. `(dirty? original current)` compares immutable snapshots. Keep the values, touched flags and chosen error presentation in your model.
+
+See [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) for a working example.
 
 ## Development
 
