@@ -4,16 +4,16 @@ Validate fields, track edits and route submission errors in immutable forms.
 
 This Scheme package uses public moi libraries. It adds no native plugin or permissions.
 
-**[0.1.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.1.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.34.0 or later in the 0.x series
+**[0.2.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.2.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.34.0 or later in the 0.x series
 
-**Targets** Windows x64, Android ARM64, Android x86-64 and Linux x64
+**Targets** Windows x64, Linux x64, macOS ARM64 and x64, Android ARM64 and x86-64
 
 ## Use in a project
 
 Run from the directory containing `moi.json`.
 
 ```sh
-moi add moi-forms@0.1.0
+moi add moi-forms@0.2.0
 ```
 
 ```scheme
