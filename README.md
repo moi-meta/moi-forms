@@ -10,22 +10,25 @@ This Scheme package uses public moi libraries. It adds no native plugin or permi
 
 ## Use in a project
 
-Run from the directory containing `moi.json`.
+Run from the directory containing `moi.json`. The test below needs the built-in toolkit from moi 0.61.0 or later.
 
 ```sh
 moi add moi-forms@0.2.0
 ```
 
 ```scheme
-(import moi-forms:forms)
+(import
+  moi-forms:forms
+  (open moi/test))
 
 (defn title-error [title]
   (forms/validate title
     (forms/required "Enter a title")
     (forms/max-length 180 "Title too long")))
 
-(assert (equal? (title-error "  ") "Enter a title"))
-(assert (not (title-error "Buy milk")))
+(test "Validate a title"
+  (expect (title-error "  ") => "Enter a title")
+  (expect (title-error "Buy milk") => #f))
 ```
 
 Rules are functions returning an error value or `#f`. `validate` stops at the first issue. `required` rejects whitespace, `max-length` counts Scheme characters, `optional` skips blanks, and `satisfies` accepts a predicate and a message. Use `trim` explicitly when surrounding whitespace is insignificant.
