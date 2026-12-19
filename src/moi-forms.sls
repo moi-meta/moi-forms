@@ -1,5 +1,6 @@
 (library (moi-forms)
-  (export trim required max-length satisfies optional validate errors dirty? submit)
+  (export trim required max-length satisfies optional
+          validate errors dirty? submit validate-fields)
   (import (chezscheme))
 
   (define (trim s)
@@ -21,6 +22,28 @@
   (define (optional rule) (lambda (s) (and (not (blank? s)) (rule s))))
   (define (validate value . rules)
     (exists (lambda (rule) (rule value)) rules))
+  ;; Preserve declaration order even when evaluating a value or rule
+  ;; has an effect. Generated temporaries cannot shadow user bindings.
+  (define-syntax validate-fields
+    (lambda (form)
+      (define (expand fields seen)
+        (if (null? fields) #''()
+            (syntax-case (car fields) ()
+              [(key value rule more ...)
+               (identifier? #'key)
+               (let ([name (syntax->datum #'key)])
+                 (when (memq name seen)
+                   (syntax-violation 'validate-fields "duplicate field key" form #'key))
+                 (with-syntax ([(tmp ...) (generate-temporaries #'(value rule more ...))]
+                               [(expr ...) #'(value rule more ...)]
+                               [rest (expand (cdr fields) (cons name seen))])
+                   #'(let* ([tmp expr] ...)
+                       (cons (list 'key tmp ...) rest))))]
+              [_ (syntax-violation 'validate-fields "expected [key value rule ...]" form (car fields))])))
+      (syntax-case form ()
+        [(_ field more ...)
+         (with-syntax ([rows (expand (syntax->list #'(field more ...)) '())]) #'(errors rows))]
+        [_ (syntax-violation 'validate-fields "expected at least one field" form)])))
   ;; Each field is a list of key, value and any number of rules.
   (define (errors fields)
     (let loop ([todo fields] [out '()])

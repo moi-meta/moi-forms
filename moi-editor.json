@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-forms": {
+      "trim": {
+        "signatures": [
+          [
+            "text"
+          ]
+        ],
+        "summary": "Remove surrounding whitespace.",
+        "returns": "A string.",
+        "example": "(@ \"  Reza  \")"
+      },
+      "required": {
+        "summary": "Reject empty and whitespace-only strings with a message.",
+        "returns": "A validation rule.",
+        "example": "(@ \"Enter a name\")"
+      },
+      "max-length": {
+        "signatures": [
+          [
+            "limit",
+            "message"
+          ]
+        ],
+        "summary": "Limit a string to a nonnegative number of characters.",
+        "returns": "A validation rule.",
+        "example": "(@ 50 \"Too long\")"
+      },
+      "satisfies": {
+        "summary": "Apply a predicate and report a message on failure.",
+        "returns": "A validation rule.",
+        "example": "(@ positive? \"Choose a positive amount\")"
+      },
+      "optional": {
+        "summary": "Skip a rule for blank strings.",
+        "returns": "A validation rule.",
+        "example": "(@ email-rule)"
+      },
+      "validate": {
+        "summary": "Apply rules in order to a value.",
+        "returns": "The first failure message or #f.",
+        "example": "(@ name (%required \"Enter a name\"))"
+      },
+      "errors": {
+        "summary": "Check a list of (key value rule ...) field descriptions.",
+        "returns": "An association list of failing keys and messages.",
+        "example": "(@ fields)"
+      },
+      "dirty?": {
+        "summary": "Compare the initial and current data with equal?.",
+        "returns": "True when the data has changed.",
+        "example": "(@ original draft)"
+      },
+      "submit": {
+        "summary": "Validate the fields, then call valid with no arguments or invalid with the errors.",
+        "returns": "The chosen callback's result.",
+        "example": "(@ fields save show-errors)"
+      },
+      "validate-fields": {
+        "signatures": [
+          [
+            "[key value rule ...]",
+            "fields ..."
+          ]
+        ],
+        "summary": "Check one or more fields in declaration order. Each identifier becomes a unique symbolic key. Each value and rule expression runs once.",
+        "returns": "An association list of failing keys and their first error, in field order.",
+        "example": "(@ [title draft.title (%required \"Enter a title\")] [code draft.code (%max-length 6 \"Too long\")])",
+        "syntax": {
+          "layout": "rows",
+          "minItems": 3,
+          "unique": true
+        }
+      }
+    }
+  }
+}

@@ -4,16 +4,29 @@ Validate fields, track edits and route submission errors in immutable forms.
 
 This Scheme package uses public moi libraries. It adds no native plugin or permissions.
 
-**[0.2.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.2.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.34.0 or later in the 0.x series
+**[0.3.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.3.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.71.0 or later in the 0.x series
 
 **Targets** Windows x64, Linux x64, macOS ARM64 and x64, Android ARM64 and x86-64
 
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-forms/releases/tag/v0.2.0).
+
 ## Use in a project
 
-Run from the directory containing `moi.json`. The test below needs the built-in toolkit from moi 0.61.0 or later.
+Run from the directory containing `moi.json`.
 
 ```sh
-moi add moi-forms@0.2.0
+moi add moi-forms@0.3.0
+```
+
+Use `forms/validate-fields` to give each input a key, a value and at least one rule. The macro evaluates expressions once from left to right and calls `forms/errors`. Keys are literal identifiers and must be unique. Each failing field contributes its first error, in declaration order.
+
+```scheme
+(import moi-forms:forms)
+
+(defn issues [name code]
+  (forms/validate-fields
+    [name name (forms/required "Enter your name")]
+    [code code (forms/max-length 6 "Use six characters or fewer")]))
 ```
 
 ```scheme
