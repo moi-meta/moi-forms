@@ -1,10 +1,10 @@
 # moi-forms
 
+Use [moi-forms 0.4.0](https://github.com/moi-meta/moi-forms/tree/v0.4.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.3.0](https://github.com/moi-meta/moi-forms/tree/v0.3.0) and its original pins.
+
 Validate fields, track edits and route submission errors in immutable forms.
 
 This Scheme package uses public moi libraries. It adds no native plugin or permissions.
-
-**[0.3.0](https://github.com/moi-meta/moi-forms/releases/tag/v0.3.0)** · [moi SDK](https://github.com/moi-meta/moi#installation) 0.71.0 or later in the 0.x series
 
 **Targets** Windows x64, Linux x64, macOS ARM64 and x64, Android ARM64 and x86-64
 
@@ -15,7 +15,7 @@ The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .`
 Run from the directory containing `moi.json`.
 
 ```sh
-moi add moi-forms@0.3.0
+moi add moi-forms@0.4.0
 ```
 
 Use `forms/validate-fields` to give each input a key, a value and at least one rule. The macro evaluates expressions once from left to right and calls `forms/errors`. Keys are literal identifiers and must be unique. Each failing field contributes its first error, in declaration order.
