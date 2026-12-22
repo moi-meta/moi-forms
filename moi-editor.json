@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-forms": {
       "trim": {
@@ -10,12 +10,26 @@
         ],
         "summary": "Remove surrounding whitespace.",
         "returns": "A string.",
-        "example": "(@ \"  Reza  \")"
+        "example": "(@ \"  Reza  \")",
+        "parameters": {
+          "text": {
+            "type": "string",
+            "description": "Source text."
+          }
+        },
+        "since": "0.1.0"
       },
       "required": {
         "summary": "Reject empty and whitespace-only strings with a message.",
         "returns": "A validation rule.",
-        "example": "(@ \"Enter a name\")"
+        "example": "(@ \"Enter a name\")",
+        "parameters": {
+          "message": {
+            "type": "string",
+            "description": "Validation message shown on failure."
+          }
+        },
+        "since": "0.1.0"
       },
       "max-length": {
         "signatures": [
@@ -26,37 +40,115 @@
         ],
         "summary": "Limit a string to a nonnegative number of characters.",
         "returns": "A validation rule.",
-        "example": "(@ 50 \"Too long\")"
+        "example": "(@ 50 \"Too long\")",
+        "parameters": {
+          "limit": {
+            "type": "integer",
+            "description": "Maximum permitted character count."
+          },
+          "message": {
+            "type": "string",
+            "description": "Validation message shown on failure."
+          }
+        },
+        "since": "0.1.0"
       },
       "satisfies": {
         "summary": "Apply a predicate and report a message on failure.",
         "returns": "A validation rule.",
-        "example": "(@ positive? \"Choose a positive amount\")"
+        "example": "(@ positive? \"Choose a positive amount\")",
+        "parameters": {
+          "predicate": {
+            "type": "procedure",
+            "description": "Test one field value."
+          },
+          "message": {
+            "type": "string",
+            "description": "Validation message shown on failure."
+          }
+        },
+        "since": "0.1.0"
       },
       "optional": {
         "summary": "Skip a rule for blank strings.",
         "returns": "A validation rule.",
-        "example": "(@ email-rule)"
+        "example": "(@ email-rule)",
+        "parameters": {
+          "rule": {
+            "type": "procedure",
+            "description": "Validation rule to wrap."
+          }
+        },
+        "since": "0.1.0"
       },
       "validate": {
         "summary": "Apply rules in order to a value.",
         "returns": "The first failure message or #f.",
-        "example": "(@ name (%required \"Enter a name\"))"
+        "example": "(@ name (%required \"Enter a name\"))",
+        "parameters": {
+          "value": {
+            "type": "value",
+            "description": "Field input to validate."
+          },
+          "rules": {
+            "type": "procedures",
+            "description": "Validators, evaluated until one fails."
+          }
+        },
+        "related": [
+          "required",
+          "optional",
+          "errors"
+        ],
+        "since": "0.1.0"
       },
       "errors": {
         "summary": "Check a list of (key value rule ...) field descriptions.",
         "returns": "An association list of failing keys and messages.",
-        "example": "(@ fields)"
+        "example": "(@ fields)",
+        "parameters": {
+          "fields": {
+            "type": "list",
+            "description": "Ordered field specifications with keys, values and rules."
+          }
+        },
+        "since": "0.1.0"
       },
       "dirty?": {
         "summary": "Compare the initial and current data with equal?.",
         "returns": "True when the data has changed.",
-        "example": "(@ original draft)"
+        "example": "(@ original draft)",
+        "parameters": {
+          "original": {
+            "type": "value",
+            "description": "Initial snapshot."
+          },
+          "current": {
+            "type": "value",
+            "description": "Latest snapshot."
+          }
+        },
+        "since": "0.1.0"
       },
       "submit": {
         "summary": "Validate the fields, then call valid with no arguments or invalid with the errors.",
         "returns": "The chosen callback's result.",
-        "example": "(@ fields save show-errors)"
+        "example": "(@ fields save show-errors)",
+        "parameters": {
+          "fields": {
+            "type": "list",
+            "description": "Ordered field specifications with keys, values and rules."
+          },
+          "valid": {
+            "type": "procedure",
+            "description": "Called with no arguments on success."
+          },
+          "invalid": {
+            "type": "procedure",
+            "description": "Receives the validation errors."
+          }
+        },
+        "since": "0.1.0"
       },
       "validate-fields": {
         "signatures": [
@@ -72,6 +164,12 @@
           "layout": "rows",
           "minItems": 3,
           "unique": true
+        },
+        "parameters": {
+          "fields": {
+            "type": "list",
+            "description": "Ordered field specifications with keys, values and rules."
+          }
         }
       }
     }

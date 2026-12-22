@@ -1,6 +1,6 @@
 # moi-forms
 
-Use [moi-forms 0.4.0](https://github.com/moi-meta/moi-forms/tree/v0.4.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.3.0](https://github.com/moi-meta/moi-forms/tree/v0.3.0) and its original pins.
+**0.5.0** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-forms@0.5.0) · [For moi 1.0.x](https://github.com/moi-meta/moi-forms/tree/v0.4.0)
 
 Validate fields, track edits and route submission errors in immutable forms.
 
@@ -8,14 +8,14 @@ This Scheme package uses public moi libraries. It adds no native plugin or permi
 
 **Targets** Windows x64, Linux x64, macOS ARM64 and x64, Android ARM64 and x86-64
 
-The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed. For an older SDK, keep the [previous release](https://github.com/moi-meta/moi-forms/releases/tag/v0.2.0).
+The [editor metadata](moi-editor.json) ships with this version. Run `moi deps .` in your project to load it in VS Code and Zed.
 
 ## Use in a project
 
 Run from the directory containing `moi.json`.
 
 ```sh
-moi add moi-forms@0.4.0
+moi add moi-forms@0.5.0
 ```
 
 Use `forms/validate-fields` to give each input a key, a value and at least one rule. The macro evaluates expressions once from left to right and calls `forms/errors`. Keys are literal identifiers and must be unique. Each failing field contributes its first error, in declaration order.
@@ -53,3 +53,24 @@ See [Daybreak](https://github.com/moi-meta/moi/tree/main/examples/daybreak) for 
 ## Development
 
 For the host checks, use [moi 0.61.0 or later](https://github.com/moi-meta/moi/blob/main/docs/testing.md#testing-an-app). Run `scheme --libdirs "src;../moi/scheme" --script tests/check.ss` from this repository beside a moi checkout. On Unix use a colon between directories. Build a deterministic archive with `moi publish . --output out`. The [MIT license](LICENSE) covers this package.
+
+## Public API
+
+Select a call for its parameters, return value, examples and source. For local help use `moi api list moi-forms`.
+
+### `moi-forms`
+
+`(import moi-forms:forms)`
+
+| Call | Purpose |
+| --- | --- |
+| [`(forms/dirty? original current)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/dirty%3F) | Compare the initial and current data with equal?. |
+| [`(forms/errors fields)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/errors) | Check a list of (key value rule ...) field descriptions. |
+| [`(forms/max-length limit message)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/max-length) | Limit a string to a nonnegative number of characters. |
+| [`(forms/optional rule)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/optional) | Skip a rule for blank strings. |
+| [`(forms/required message)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/required) | Reject empty and whitespace-only strings with a message. |
+| [`(forms/satisfies predicate message)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/satisfies) | Apply a predicate and report a message on failure. |
+| [`(forms/submit fields valid invalid)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/submit) | Validate the fields, then call valid with no arguments or invalid with the errors. |
+| [`(forms/trim text)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/trim) | Remove surrounding whitespace. |
+| [`(forms/validate value rules ...)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/validate) | Apply rules in order to a value. |
+| [`(forms/validate-fields [key value rule ...] fields ...)`](https://moi-meta.github.io/moi/v1.1.0/#moi-forms@0.5.0/validate-fields) | Check one or more fields in declaration order. Each identifier becomes a unique symbolic key. Each value and rule expression runs once. |
